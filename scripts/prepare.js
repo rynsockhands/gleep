@@ -17,4 +17,6 @@ const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'no
 const page = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
 const link = /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Figtree[^>]*>/;
 if (!link.test(page)) throw new Error('Could not find the font link in src/index.html');
-fs.writeFileSync(path.join(out, 'index.html'), page.replace(link, () => `${csp}<style>${css}</style>`));
+if (!page.includes('<html lang="en">')) throw new Error('Could not find the html tag in src/index.html');
+const { version } = require('../package.json'); // shown in the gleep menu and under About
+fs.writeFileSync(path.join(out, 'index.html'), page.replace(link, () => `${csp}<style>${css}</style>`).replace('<html lang="en">', `<html lang="en" data-version="${version}">`));

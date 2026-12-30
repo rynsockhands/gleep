@@ -16,6 +16,8 @@ A picture editor that feels like Paint, with better text boxes and word art.
 
 Download `gleep-setup.exe` from the Releases page and run it. The app isn't code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
+gleep looks for a newer version on the Releases page when it opens, and shows an **Update** button when there is one. You can turn that off under **About gleep**.
+
 ## Run it from the source
 
 You need [Node.js](https://nodejs.org).
@@ -56,6 +58,18 @@ Then run `docker compose up -d` and open `http://<host>:6969`. To update, run `d
 
 To build the image from the source instead, run `docker build -t gleep .`
 
+## Versions
+
+The version is shown in the gleep menu, and each release is tagged with it, such as `v1.4.0`.
+
+| Change | Example | For |
+| --- | --- | --- |
+| Minor | 1.4.0 to 1.4.1 | Fixes and small changes |
+| Medium | 1.4.1 to 1.5.0 | New features |
+| Major | 1.5.0 to 2.0.0 | Big, stable releases |
+
+`npm run bump minor` (or `medium`, or `major`) raises it. Then publish a release with the matching tag, and GitHub builds the installer and adds it.
+
 ## What's where
 
 | Path | What it is |
@@ -63,7 +77,8 @@ To build the image from the source instead, run `docker build -t gleep .`
 | `src/index.html` | The whole editor: page, styles and code in one file |
 | `app/` | The desktop window around it (Electron) |
 | `build/` | App icon and installer settings |
-| `scripts/prepare.js` | Copies the editor into the app and bundles its fonts |
+| `scripts/prepare.js` | Copies the editor into the app, bundles its fonts and writes in the version |
+| `scripts/bump.js` | Raises the version number |
 | `Dockerfile`, `docker-compose.yml` | The browser version, served from a container. `.github/workflows/docker.yml` publishes the image |
 
 The interface uses the Figtree and Fredoka fonts, both under the SIL Open Font License. Most other fonts in the list load from Google Fonts when picked, so they need an internet connection.

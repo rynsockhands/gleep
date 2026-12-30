@@ -74,6 +74,8 @@ output[role=button]{cursor:text;border-radius:6px;padding:3px 4px;margin-right:-
 .car{width:12px;height:12px;opacity:.55;transition:transform .2s var(--ease),opacity .2s}#bMenu:hover .car{opacity:1;transform:translateY(2px)}
 #bMenu.hi .gb{animation:gTilt 1.3s ease-in-out}#bMenu.hi .ge{animation:gLook 1.3s ease-in-out}
 @keyframes gTilt{0%,100%{transform:none}22%,75%{transform:rotate(9deg)}}@keyframes gLook{0%,100%{transform:none}20%,42%{transform:translateX(3.500px)}50%{transform:translateX(3.500px) scaleY(.08)}58%,75%{transform:translateX(3.500px)}}
+#bUpd{flex:none;background:var(--deep);color:#fff;font-size:14px;font-weight:600;border-radius:99px;padding:0 16px}#bUpd:hover{filter:brightness(1.1)}
+#upN{max-height:200px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}#upN:empty{display:none}#upBar{height:8px;border-radius:9px;background:var(--track);overflow:hidden;margin-top:16px}#upBar i{display:block;height:100%;width:0;border-radius:9px;background:var(--hot);transition:width .2s}
 #bInst{flex:none;background:var(--ink);color:var(--bar);font-weight:600;border-radius:99px;padding:0 16px}
 #docs{flex:1;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px}#docs>*{flex:none}
 .d{display:flex;align-items:center;height:36px;padding-right:5px;border-radius:12px;color:var(--deskink,var(--mute));min-width:118px;max-width:220px;cursor:pointer;user-select:none;transition:background-color .15s,box-shadow .15s}
@@ -84,7 +86,7 @@ output[role=button]{cursor:text;border-radius:6px;padding:3px 4px;margin-right:-
 #dNew{height:36px;padding:0 13px 0 10px;display:flex;align-items:center;gap:6px;color:var(--deskink,var(--mute));font-size:14px;font-weight:600;border-radius:12px}#dNew:hover{background:light-dark(#ffffff80,#ffffff12)}#dNew:hover svg{transform:rotate(90deg)}
 
 /* in the Windows app this line is also the title bar: empty space moves the window, and room is left for the window buttons */
-:root[data-app] #head{-webkit-app-region:drag;user-select:none;padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 46px)}:root[data-app] :is(#bMenu,.d,#dNew,[popover],dialog){-webkit-app-region:no-drag}
+:root[data-app] #head{-webkit-app-region:drag;user-select:none;padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) + 46px)}:root[data-app] :is(#bMenu,.d,#dNew,#bUpd,[popover],dialog){-webkit-app-region:no-drag}
 
 /* ---------- ribbon ---------- */
 #bar,#tools,#side,#foot{zoom:var(--ui,1)}
@@ -230,7 +232,7 @@ dialog :is(select,input[type=text]){margin-left:auto;width:200px;font-size:16px}
 <claude-header id="head">
   <h1><button id="bMenu" aria-haspopup="true" aria-label="gleep menu" title="Menu"><span class="wm"><svg class="gm" viewBox="12.200 6.600 24.800 35.650" aria-hidden="true"><g class="gb"><circle cx="24.600" cy="19" r="12.400" fill="#2fbf5b"/><path d="M33.750 19v13a7 7 0 0 1-7 7h-5" fill="none" stroke="#2fbf5b" stroke-width="6.500" stroke-linecap="round"/><g class="ge" fill="#fff"><rect x="18.400" y="15" width="3.800" height="7.700" rx="1.900"/><rect x="27" y="15" width="3.800" height="7.700" rx="1.900"/></g></g></svg><b>leep</b></span><svg class="car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.500 4.500 6 8l3.500-3.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1>
   <div id="docs" role="tablist" aria-label="Open pictures"></div>
-  <button id="bInst" hidden>Install as app</button>
+  <button id="bUpd" hidden></button><button id="bInst" hidden>Install as app</button>
 </claude-header>
 <div id="bar"><div id="cmd">
   <button id="bNew">New</button><button id="bOpen">Open</button><button id="bSave" aria-haspopup="true">Save as</button><i></i>
@@ -292,7 +294,7 @@ dialog :is(select,input[type=text]){margin-left:auto;width:200px;font-size:16px}
 <input type="file" id="shpf" accept="image/*" hidden>
 <input type="file" id="addf" accept="image/*" multiple hidden>
 
-<div popover id="mMain"><button data-m="new">New picture<kbd></kbd></button><button data-m="open">Open…<kbd data-k="O"></kbd></button><hr><button data-m="save">Save as<kbd data-k="S"></kbd></button><button data-m="export">Export…<kbd data-k="E"></kbd></button><button data-m="print">Print…<kbd data-k="P"></kbd></button><button data-m="copy">Copy picture</button><hr><button data-m="look">Change appearance…</button><button data-m="settings">Settings…<kbd data-k=","></kbd></button><button data-m="full">Full screen</button><hr><button data-m="keys">Keyboard shortcuts</button><button data-m="about">About gleep</button></div>
+<div popover id="mMain"><button data-m="new">New picture<kbd></kbd></button><button data-m="open">Open…<kbd data-k="O"></kbd></button><hr><button data-m="save">Save as<kbd data-k="S"></kbd></button><button data-m="export">Export…<kbd data-k="E"></kbd></button><button data-m="print">Print…<kbd data-k="P"></kbd></button><button data-m="copy">Copy picture</button><hr><button data-m="look">Change appearance…</button><button data-m="settings">Settings…<kbd data-k=","></kbd></button><button data-m="full">Full screen</button><hr><button data-m="keys">Keyboard shortcuts</button><button data-m="update" hidden>Check for updates</button><button data-m="about">About gleep<kbd id="mVer"></kbd></button></div>
 <div popover id="mSave"><button data-s="over" id="sOver" hidden></button><button data-s="png">PNG picture</button><button data-s="jpg">JPEG picture</button><button data-s="pdf">PDF document</button><button data-s="opt">More types and sizes…</button><button data-s="proj">Project file (text stays editable)</button><button data-s="copy">Copy picture to clipboard</button></div>
 <div popover id="mArr"><button data-o="front">Move to front</button><button data-o="fwd">Move forward one</button><button data-o="bwd">Move back one</button><button data-o="back">Send to back</button><hr><button data-o="fill" id="aFill">Fill the canvas behind everything</button><button data-o="grp">Group</button><button data-o="ung">Ungroup</button><button data-o="lock">Lock in place</button><button data-o="look">Copy its look</button><button data-o="plook">Paste the copied look</button><hr><button data-o="dup">Duplicate</button><button data-o="del">Delete</button></div>
 <div popover id="mCol" aria-label="Color mixer"><div id="mxT"><b>Color mixer</b><button id="mxX" title="Close" aria-label="Close the color mixer"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button id="kN" hidden></button><div id="k12" class="seg" role="tablist"><button data-w="c1" role="tab">Color 1</button><button data-w="c2" role="tab">Color 2</button></div>
@@ -322,7 +324,8 @@ dialog :is(select,input[type=text]){margin-left:auto;width:200px;font-size:16px}
 <div data-pane="file" hidden><label>New picture width<input type="number" data-s="nw" min="1" max="6000"></label><label>New picture height<input type="number" data-s="nh" min="1" max="6000"></label><label>New picture background<select id="setBg"><option value="">None (see-through)</option><option value="w">White</option><option value="c">Color 2</option></select></label>
 <label>JPEG quality<span class="rg"><input type="range" id="setQ" data-s="jq" min="30" max="100"><output></output></span></label><label>Print resolution (DPI)<input type="number" data-s="dpi" min="36" max="1200"></label><label>Paper<select data-s="paper" id="setPaper"></select></label></div>
 <div class="go"><button id="setReset" class="b">Reset to defaults</button><span style="flex:1"></span><form method="dialog"><button class="pri">Done</button></form></div></dialog>
-<dialog id="dAbout"><h2>gleep</h2><p>A picture editor with text and word art you can always change.</p><p class="note" id="abN"></p><form method="dialog" class="go"><button class="pri">Close</button></form></dialog>
+<dialog id="dAbout"><h2>gleep</h2><p>A picture editor with text and word art you can always change.</p><p class="note" id="abN"></p><label id="abU" hidden><input type="checkbox" id="setUpd">Look for updates when gleep opens</label><form method="dialog" class="go"><button class="pri">Close</button></form></dialog>
+<dialog id="dUpd"><h2 id="upT"></h2><p id="upP"></p><div id="upN" tabindex="0"></div><div id="upBar" role="progressbar" aria-label="Download" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div><div class="go"><button class="b" id="upX">Not now</button><button class="pri" id="upGo">Update now</button></div></dialog>
 <div popover="manual" id="tip" role="tooltip"></div>
 <div id="printArea"></div>
 <dialog id="dKeys"><h2>Shortcuts</h2><dl id="keys"></dl><form method="dialog" class="go"><button class="pri">Close</button></form></dialog>
@@ -376,7 +379,7 @@ function needFont(f){if(!(f in WEB)||asked[f])return;asked[f]=1;
   document.head.append(l)}
 
 /* ---------- settings ---------- */
-const SETD={theme:'auto',accent:'#2fbf5b',desk:'',pattern:'dots',ui:'1',round:'round',side:'right',names:true,wheel:'scroll',check:'light',rulers:false,snap:true,peek:true,tsize:32,undo:120,nw:1000,nh:640,jq:93,dpi:300,paper:'letter'};
+const SETD={theme:'auto',accent:'#2fbf5b',desk:'',pattern:'dots',ui:'1',round:'round',side:'right',names:true,wheel:'scroll',check:'light',rulers:false,snap:true,peek:true,tsize:32,undo:120,nw:1000,nh:640,jq:93,dpi:300,paper:'letter',updates:true};
 const SET={...SETD};try{const q=JSON.parse(localStorage.getItem('wb-set')||'{}');for(const k in SETD)if(typeof q[k]==typeof SETD[k])SET[k]=q[k]}catch{}
 if(!SET.accent)SET.accent=SETD.accent;
 let SELC='#f0336f';
@@ -1222,7 +1225,7 @@ document.querySelector('#dSet .seg').onclick=e=>{if(e.target.dataset.p)setDlg(e.
 
 /* ---------- the gleep menu ---------- */
 {const m=$('mMain'),b=$('bMenu');for(const k of m.querySelectorAll('kbd[data-k]'))k.textContent=(mac?'⌘':'Ctrl+')+k.dataset.k;b.onclick=()=>{menu(m,b);m.style.left=Math.max(6,b.getBoundingClientRect().left)+'px'};m.addEventListener('toggle',e=>b.setAttribute('aria-expanded',e.newState=='open'));m.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
-  m.onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(!k)return;const r=b.getBoundingClientRect();m.hidePopover();if(k=='save'){$('bSave').onclick();const q=$('mSave');q.style.left=r.left+'px';q.style.top=r.bottom+4+'px'}else({new:()=>$('bNew').click(),open:()=>$('file').click(),export:expDlg,print:printDlg,copy:()=>save('copy'),look:()=>setDlg('look'),settings:()=>setDlg('edit'),keys:()=>$('dKeys').showModal(),about:()=>{$('abN').textContent=GD?'Windows app':window.claude?'Running in Claude':'Running in a browser';$('dAbout').showModal()},full:()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Full screen is not available here.'))}})[k]()}}
+  m.onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(!k)return;const r=b.getBoundingClientRect();m.hidePopover();if(k=='save'){$('bSave').onclick();const q=$('mSave');q.style.left=r.left+'px';q.style.top=r.bottom+4+'px'}else({new:()=>$('bNew').click(),open:()=>$('file').click(),export:expDlg,print:printDlg,copy:()=>save('copy'),look:()=>setDlg('look'),settings:()=>setDlg('edit'),keys:()=>$('dKeys').showModal(),update:()=>updates?.look(true),about:()=>{const v=VER?'Version '+VER+' · ':'';$('abN').textContent=v+(GD?'Windows app':window.claude?'Running in Claude':'Running in a browser');$('setUpd').checked=SET.updates;$('dAbout').showModal()},full:()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Full screen is not available here.'))}})[k]()}}
 const CK=mac?'⌘':'Ctrl+';$('keys').innerHTML=[...TOOLS.map(([,n,k])=>[k,n]),['S','Shapes'],['T, W','Text, word art'],['Esc twice','Back to select and move'],['X','Swap colors'],['[ and ]','Brush size'],[CK+'Z, '+CK+'Y','Undo, redo'],[CK+'D','Duplicate'],[CK+'A','Select everything'],[CK+'G, '+CK+'Shift+G','Group, ungroup'],[CK+'[ and '+CK+']','Back one, forward one (add Shift for all the way)'],['Arrow keys','Nudge (add Shift for 10 px)'],['Shift while dragging','Straight lines, even sizes'],['Alt while dragging','Turn off snapping'],['Middle mouse, or Space and drag','Move the picture around'],[CK+'scroll','Zoom'],[CK+'0, '+CK+'1','Fit, full size'],[CK+'S','Save'],[CK+'E','Export'],[CK+'P','Print'],[CK+',','Settings']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('bKeys').onclick=()=>$('dKeys').showModal();
 
 /* ---------- pointer ---------- */
@@ -1435,6 +1438,20 @@ desk().catch(()=>{});
 if(GD?.titlebar){document.documentElement.dataset.app='';const px=canvas(1,1).getContext('2d',{willReadFrequently:true}),flatHex=(...l)=>{px.fillStyle='#fff';for(const c of l){px.fillStyle=c;px.fillRect(0,0,1,1)}return'#'+[...px.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')};let sent='';
   const tint=()=>{const bg=getComputedStyle(document.body).backgroundColor,dim=document.querySelector('dialog[open]')?['#1a101899']:[],c=[flatHex(bg,...dim),flatHex(getComputedStyle($('head')).color,...dim),flatHex(bg)];if(sent!=c+''){sent=c+'';GD.titlebar(...c)}};
   onLook=tint;tint();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tint);new MutationObserver(tint).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})}
+
+/* ---------- version and updates ---------- */
+/* the build writes the version into the page; updates only exist in the installed Windows app */
+const VER=document.documentElement.dataset.version||'';$('mVer').textContent=VER;
+let updates=null;if(GD?.updates){const U=GD.updates;let q=null,busy=false,fin=false;$('mMain').querySelector('[data-m=update]').hidden=$('abU').hidden=false;$('setUpd').onchange=e=>{SET.updates=e.target.checked;keepSet()};
+  const show=()=>{$('upT').textContent='gleep '+q.version+' is ready';$('upP').textContent=`You have ${q.current}. The download is ${q.mb} MB. gleep will close, update and open again with your pictures where you left them.`;$('upN').textContent=q.notes.replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/\*\*/g,'').trim();$('upBar').hidden=true;$('upGo').hidden=false;$('upX').textContent='Not now';$('dUpd').showModal()};
+  updates={look:async asked=>{if(busy)return;if(asked)toast('Looking for updates…');const r=await U.check();if(!r||r.error){if(asked)toast('Could not reach GitHub to look for updates. Check your connection and try again.');return}
+    if(!r.version){$('bUpd').hidden=true;if(asked)toast('You have the newest version, '+r.current+'.');return}q=r;$('bUpd').textContent='Update to '+r.version;$('bUpd').title='A newer gleep is ready';$('bUpd').hidden=false;if(asked&&!document.querySelector('dialog[open]'))show()}};
+  const bar=p=>{$('upBar').firstChild.style.width=p*100+'%';$('upBar').ariaValueNow=Math.round(p*100);$('upP').textContent=p<1?`Downloading… ${Math.round(p*100)}%`:'Checking the download…'};
+  U.onProgress(p=>busy&&!fin&&bar(p));$('bUpd').onclick=()=>q&&show();$('upX').onclick=()=>$('dUpd').close();$('dUpd').addEventListener('cancel',e=>{if(fin)e.preventDefault()});$('dUpd').addEventListener('close',()=>{if(busy&&!fin)U.cancel()});
+  $('upGo').onclick=async()=>{busy=true;$('upGo').hidden=true;$('upX').textContent='Cancel';$('upBar').hidden=false;bar(0);const r=await U.get();
+    if(r?.ok&&$('dUpd').open){fin=true;endEdit();$('upX').hidden=true;$('upP').textContent='Saving your pictures and starting the update…';U.install();return}
+    busy=false;if(r?.error&&$('dUpd').open){$('upBar').hidden=true;$('upP').textContent='The update did not work: '+r.error+'. Your gleep has not changed.';$('upGo').hidden=false;$('upGo').textContent='Try again';$('upX').textContent='Close'}};
+  if(SET.updates)setTimeout(()=>updates.look(false),4000)}
 
 /* ---------- start ---------- */
 async function boot(){numbers(document);for(const q of ALL('input[type=range]'))q.value=+q.value;applyLook();await loadFonts();tab('fx');ARTS.forEach(p=>needFont(p.f));resize();let on=-1,bad=false;try{on=await Promise.race([reopen(),new Promise((_,x)=>setTimeout(x,8000))])}catch{docs=[];bad=true}

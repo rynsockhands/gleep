@@ -58,6 +58,14 @@ jobs:
           $img = New-Object System.Drawing.Bitmap $b.Width, $b.Height
           [System.Drawing.Graphics]::FromImage($img).CopyFromScreen(0, 0, 0, 0, $img.Size)
           $img.Save("$PWD\dist\windows.png")
+          # what the updater does: run the installer over a copy that is there, which should open gleep again
+          Get-Process gleep | Stop-Process -Force
+          Start-Sleep 2
+          Start-Process dist\gleep-setup.exe -ArgumentList '--updated'
+          $win = $null
+          foreach ($i in 1..60) { Start-Sleep 2; $win = Get-Process gleep -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0; if ($win) { break } }
+          if (-not $win) { throw 'gleep did not open again after an update' }
+          Write-Host "Opened again after updating: $((Get-Item $exe).VersionInfo.FileVersion)"
           Get-Process gleep | Stop-Process -Force
 
       - uses: actions/upload-artifact@v7

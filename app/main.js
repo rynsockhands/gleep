@@ -1,6 +1,6 @@
 // gleep desktop: a small window around the editor, plus opening and saving files on this computer
 const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, net } = require('electron');
-const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
+const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url'), update = require('./update');
 
 const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.gleep': 'application/json' };
 const FILTER = { png: 'PNG picture', jpg: 'JPEG picture', webp: 'WebP picture', gleep: 'gleep project', pdf: 'PDF document', tif: 'TIFF picture', gif: 'GIF picture', bmp: 'BMP picture' };
@@ -45,6 +45,12 @@ const mine = e => win && e.sender === win.webContents;
 ipcMain.on('ready', e => { if (!mine(e)) return; ready = true; const w = waiting; waiting = []; openFiles(w); });
 ipcMain.on('titlebar', (e, color, symbols, page) => { if (!mine(e) || ![color, symbols, page].every(c => typeof c === 'string' && HEX.test(c))) return; if (!win.isDestroyed()) { win.setTitleBarOverlay({ color, symbolColor: symbols, height: BAR }); win.setBackgroundColor(page); } if (color === page) look = [color, symbols, page]; });
 ipcMain.on('flushed', e => { if (mine(e) && closing) win.destroy(); });
+// Updates are for the installed Windows app
+const canUpdate = () => process.platform === 'win32';
+ipcMain.handle('updateCheck', async e => { if (!mine(e) || !canUpdate()) return null; try { return await update.check(); } catch (x) { return { error: x.message }; } });
+ipcMain.handle('updateGet', async e => { if (!mine(e) || !canUpdate()) return null; let at = 0; try { return { ok: await update.download(p => { if (p - at > .005 || p >= 1) { at = p; win?.webContents.send('updateProgress', p); } }) }; } catch (x) { return { error: x.message }; } });
+ipcMain.on('updateCancel', e => { if (mine(e)) update.cancel(); });
+ipcMain.on('updateInstall', e => { if (mine(e) && update.install()) win.close(); }); // closing saves the open pictures first
 async function write(file, data) { const tmp = file + '.gleep-tmp'; await fs.promises.writeFile(tmp, data); try { await fs.promises.rename(tmp, file); } catch (x) { await fs.promises.rm(tmp, { force: true }); throw x; } }
 ipcMain.handle('saveAs', async (e, name, data) => {
   if (!mine(e)) return null;

@@ -1,12 +1,13 @@
 {
   "name": "gleep-build",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "gleep picture editor",
   "scripts": {
     "prepare-app": "node scripts/prepare.js",
     "start": "npm run prepare-app && electron app",
-    "dist": "npm run prepare-app && electron-builder --win nsis --x64"
+    "dist": "npm run prepare-app && electron-builder --win nsis --x64",
+    "bump": "node scripts/bump.js"
   },
   "build": {
     "appId": "app.gleep.desktop",
