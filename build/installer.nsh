@@ -27,6 +27,19 @@
   WriteRegStr HKCU "Software\Classes\gleep.project\DefaultIcon" "" "$INSTDIR\gleep.exe,0"
   WriteRegStr HKCU "Software\Classes\gleep.project\shell\open\command" "" '"$INSTDIR\gleep.exe" "%1"'
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
+  ; During an update the program is missing for a moment, and a pinned taskbar button can get stuck on a blank icon.
+  ; The general refresh above does not reach pinned buttons, so ask Windows to look at the program and at each of our pins again.
+  Push $R8
+  Push $R9
+  System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$INSTDIR\gleep.exe", p 0)'
+  FindFirst $R8 $R9 "$QUICKLAUNCH\User Pinned\TaskBar\gleep*.lnk"
+  ${DoWhile} $R9 != ""
+    System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$QUICKLAUNCH\User Pinned\TaskBar\$R9", p 0)'
+    FindNext $R8 $R9
+  ${Loop}
+  FindClose $R8
+  Pop $R9
+  Pop $R8
 !macroend
 !macro customUnInstall
   !insertmacro ungleepType "png"

@@ -1,7 +1,7 @@
 {
   "name": "gleep-build",
   "private": true,
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "gleep picture editor",
   "scripts": {
     "prepare-app": "node scripts/prepare.js",
