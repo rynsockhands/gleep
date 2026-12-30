@@ -1,0 +1,7 @@
+services:
+  gleep:
+    image: ghcr.io/rynsockhands/gleep:latest
+    container_name: gleep
+    ports:
+      - 6969:80
+    restart: unless-stopped

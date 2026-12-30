@@ -33,6 +33,29 @@ npm run dist
 
 You can also open `src/index.html` directly in a browser. "Open with" from Windows and saving straight over a file need the desktop app.
 
+## Run it with Docker
+
+This serves the browser version, so you can use gleep from any device on your network. Create a `docker-compose.yml` with this:
+
+```yaml
+services:
+  gleep:
+    image: ghcr.io/rynsockhands/gleep:latest
+    container_name: gleep
+    ports:
+      - 6969:80
+    restart: unless-stopped
+```
+
+Then run `docker compose up -d` and open `http://<host>:6969`. To update, run `docker compose pull && docker compose up -d`.
+
+- Pictures stay in the browser you made them in. Nothing is uploaded to the server, so there is no folder to mount, and your open tabs don't follow you to another device.
+- There is no login, so keep it on a network you trust.
+- "Open with" and saving straight over a file need the desktop app. Saving downloads a file instead.
+- Browsers only allow **Copy picture to clipboard** on `localhost` or over HTTPS.
+
+To build the image from the source instead, run `docker build -t gleep .`
+
 ## What's where
 
 | Path | What it is |
@@ -41,5 +64,6 @@ You can also open `src/index.html` directly in a browser. "Open with" from Windo
 | `app/` | The desktop window around it (Electron) |
 | `build/` | App icon and installer settings |
 | `scripts/prepare.js` | Copies the editor into the app and bundles its fonts |
+| `Dockerfile`, `docker-compose.yml` | The browser version, served from a container. `.github/workflows/docker.yml` publishes the image |
 
 The interface uses the Figtree and Fredoka fonts, both under the SIL Open Font License. Most other fonts in the list load from Google Fonts when picked, so they need an internet connection.
