@@ -1,5 +1,5 @@
 // gleep desktop: a small window around the editor, plus opening and saving files on this computer
-const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, net } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, net, shell } = require('electron');
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url'), update = require('./update');
 
 const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.gleep': 'application/json' };
@@ -23,6 +23,22 @@ async function openFiles(list) {
 }
 app.on('second-instance', (_e, argv, cwd) => { if (!win) return; if (win.isMinimized()) win.restore(); win.focus(); openFiles(filesIn(argv, cwd)); });
 
+// Windows draws the taskbar button with the icon of gleep's shortcut, which normally points into gleep.exe. An update removes that
+// file for a moment, and Windows can remember a blank icon from then. So the shortcuts point to an icon file of their own instead,
+// kept outside the program folder. A new design gets a new file name, so the old picture is never reused either.
+async function ownIcon() {
+  if (process.platform !== 'win32' || !app.isPackaged) return;
+  try {
+    const data = await fs.promises.readFile(path.join(__dirname, 'icon.ico')), file = path.join(app.getPath('userData'), 'gleep-' + require('crypto').createHash('sha256').update(data).digest('hex').slice(0, 8) + '.ico');
+    if (!fs.existsSync(file)) await write(file, data);
+    const roaming = path.join(app.getPath('appData'), 'Microsoft'), pins = path.join(roaming, 'Internet Explorer/Quick Launch/User Pinned/TaskBar');
+    const links = [path.join(roaming, 'Windows/Start Menu/Programs/gleep.lnk'), path.join(app.getPath('desktop'), 'gleep.lnk'), ...(await fs.promises.readdir(pins).catch(() => [])).filter(f => /^gleep.*\.lnk$/i.test(f)).map(f => path.join(pins, f))];
+    for (const f of links) try {
+      if (!fs.existsSync(f)) continue; const l = shell.readShortcutLink(f);
+      if (l.target.toLowerCase() === process.execPath.toLowerCase() && l.icon !== file) shell.writeShortcutLink(f, 'update', { target: l.target, icon: file, iconIndex: 0 });
+    } catch {}
+  } catch {}
+}
 const stateFile = () => path.join(app.getPath('userData'), 'window.json');
 function create() {
   let st = {}; try { st = JSON.parse(fs.readFileSync(stateFile(), 'utf8')); } catch {}
@@ -30,7 +46,8 @@ function create() {
   win = new BrowserWindow({ width: st.width || 1500, height: st.height || 940, minWidth: 700, minHeight: 500, show: false, backgroundColor: look[2], titleBarStyle: 'hidden', titleBarOverlay: { color: look[2], symbolColor: look[1], height: BAR }, title: 'gleep', icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false } });
   if (st.max !== false) win.maximize();
-  win.once('ready-to-show', () => win.show());
+  const icon = ownIcon(); // before the window shows, so the button never starts out wrong
+  win.once('ready-to-show', () => icon.then(() => win?.show()));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.on('close', e => {

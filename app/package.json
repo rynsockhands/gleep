@@ -1,7 +1,7 @@
 {
   "name": "gleep",
   "productName": "gleep",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "gleep picture editor",
   "author": "gleep",
   "main": "main.js",

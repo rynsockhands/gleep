@@ -32,6 +32,7 @@
   Push $R8
   Push $R9
   System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$INSTDIR\gleep.exe", p 0)'
+  System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$newStartMenuLink", p 0)'
   FindFirst $R8 $R9 "$QUICKLAUNCH\User Pinned\TaskBar\gleep*.lnk"
   ${DoWhile} $R9 != ""
     System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x1005, w "$QUICKLAUNCH\User Pinned\TaskBar\$R9", p 0)'
