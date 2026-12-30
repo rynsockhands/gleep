@@ -1428,7 +1428,7 @@ async function reopen(){const l=await get('tabs');if(l?.list?.length){docs=l.lis
 
 /* ---------- desktop app ---------- */
 async function desk(){const d=await window.claude?.use?.('desktop');if(!d)return;
-  if(d.app?.dock){const c=canvas(256,256),g=c.getContext('2d');g.fillStyle='#2fbf5b';g.beginPath();g.roundRect(12,12,232,232,54);g.fill();g.translate(128,128);g.scale(4.2,4.2);g.translate(-24.6,-24.4);g.fillStyle=g.strokeStyle='#fff';g.beginPath();g.arc(24.6,19,12.4,0,7);g.fill();g.lineWidth=6.5;g.lineCap='round';g.stroke(new Path2D('M33.750 19v13a7 7 0 0 1-7 7h-5'));g.fillStyle='#2fbf5b';for(const x of[18.4,27]){g.beginPath();g.roundRect(x,15,3.8,7.7,1.9);g.fill()}d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}
+  if(d.app?.dock){const c=canvas(256,256),g=c.getContext('2d');g.scale(256/35.9,256/35.9);g.translate(-6.65,-6.475);g.fillStyle=g.strokeStyle='#2fbf5b';g.beginPath();g.arc(24.6,19,12.4,0,7);g.fill();g.lineWidth=6.5;g.lineCap='round';g.stroke(new Path2D('M33.750 19v13a7 7 0 0 1-7 7h-5'));g.fillStyle='#fff';for(const x of[18.4,27]){g.beginPath();g.roundRect(x,15,3.8,7.7,1.9);g.fill()}d.app.dock.setIcon(c.toDataURL('image/png')).catch(()=>{})}
   if(d.window?.print)deskApi=d;
   if(d.fs||!d.install)return;const b=$('bInst'),set=s=>{if(s=='available'||s=='installed'){b.hidden=false;b.dataset.s=s;b.textContent=s=='installed'?'Open app':'Install as app';if(s=='installed'&&!d.install.open)b.hidden=true}else if(s=='failed')toast('The app could not be installed. Try again from the Claude desktop app.');else if(s=='unavailable')b.hidden=true};
   set(await d.install.state());b.onclick=()=>d.install[b.dataset.s=='installed'?'open':'request']().then(set).catch(()=>toast('That did not work here. Use the Claude desktop app.'))}
